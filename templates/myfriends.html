@@ -1,0 +1,158 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>MY FRIENDS</h1>
+    <table>
+        {% for i in friends %}
+        <tr><td><img src="{{i.sender.image.url}}" alt="" width="50px" height="50px"></td>
+        <td>{{i.name}}</td></tr>
+        
+        
+        {% endfor %}
+    </table>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Friends</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+
+        body {
+            background: #fafafa;
+            padding-top: 60px;
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55px;
+            background: #fff;
+            border-bottom: 1px solid #dbdbdb;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            z-index: 10;
+        }
+
+        .back-btn {
+            font-size: 22px;
+            text-decoration: none;
+            color: #262626;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .top-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #262626;
+        }
+
+        /* FRIEND LIST */
+        .friends-container {
+            max-width: 450px;
+            margin: auto;
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid #dbdbdb;
+        }
+
+        .friend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ececec;
+        }
+
+        .friend-row:last-child {
+            border-bottom: none;
+        }
+
+        .friend-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .friend-row img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 1px solid #dbdbdb;
+        }
+
+        .friend-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: #262626;
+        }
+
+        .chat-btn a {
+            padding: 6px 12px;
+            background: #0095f6;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .chat-btn a:hover {
+            background: #0077cc;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<!-- Top Bar With Back Button -->
+<div class="top-bar">
+    <a href="{% url 'home' %}" class="back-btn">←</a>
+    <div class="top-title">My Friends</div>
+</div>
+
+<div class="friends-container">
+
+    {% for i in friends %}
+    <div class="friend-row">
+        <div class="friend-info">
+            {% if i.image %}
+                <img src="{{ i.image.url }}" alt="Profile">
+            {% else %}
+                <img src="" alt="no image">
+            {% endif %}
+            <div class="friend-name">{{ i.name }}</div>
+        </div>
+        <div class="chat-btn">
+            <a href="{% url 'chat' i.id %}">Chat</a>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

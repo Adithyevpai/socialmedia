@@ -1,0 +1,161 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>signup</h2>
+    <form action="" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <table>
+        <tr>
+            <td><input type="text" placeholder="name" name="name"></td>
+        </tr>
+        <tr>
+            <td><input type="text" placeholder="email" name="email"></td>
+        </tr>
+        <tr>
+            <td><input type="text" placeholder="phone" name="phone"></td>
+        </tr>
+        <tr>
+            <td><input type="text" placeholder="username" name="username"></td>
+        </tr>
+        <tr>
+            <td><input type="text" placeholder="password" name="password"></td>
+        </tr>
+         <tr>
+            <td><input type="file" name="profile_pic"></td>
+        </tr>
+        <tr id="btn">
+            <td><input type="submit" placeholder="submit" name="submit"></td>
+           
+        </tr>
+      </table>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fafafa;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Signup container */
+        .signup-box {
+            width: 350px;
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        /* Instagram-style title */
+        h2 {
+            font-family: 'Billabong', cursive;
+            font-size: 50px;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        input[type="file"] {
+            background: none;
+            border: none;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #a8a8a8;
+        }
+
+        /* Submit button with Instagram gradient */
+        #btn input[type="submit"] {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+            color: #fff;
+        }
+
+        #btn input[type="submit"]:hover {
+            opacity: 0.9;
+        }
+
+        .login-link {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #0095f6;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="signup-box">
+        <h2>Instagram</h2>
+
+        <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <input type="text" placeholder="Name" name="name">
+            <input type="text" placeholder="Email" name="email">
+            <input type="text" placeholder="Phone" name="phone">
+            <input type="text" placeholder="Username" name="username">
+            <input type="password" placeholder="Password" name="password">
+
+            <label style="font-size: 13px; margin-top: 10px; display: block;">Profile Picture</label>
+            <input type="file" name="image">
+
+            <div id="btn">
+                <input type="submit" value="Sign Up" name="submit">
+            </div>
+        </form>
+
+        <div class="login-link">
+            Have an account? <a href="/">Log in</a>
+        </div>
+    </div>
+
+</body>
+</html>

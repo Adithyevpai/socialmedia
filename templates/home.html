@@ -1,0 +1,185 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="/addpost">ADD POST</a>
+    <a href="/mypost">MY POST</a> 
+    <a href="/otherusers">ADD FRIEND</a>
+    <a href="/frndreq">FOLLOW REQUEST</a>
+    <a href="/myfriends">MY FRIENDS</a>
+    <center>
+    <table>
+        {% for i in data %}
+        <tr><td><img src="{{i.image.url}}" alt="" width="250px" height="250px"></td></tr>
+        <tr><td>{{i.description}}</td></tr>
+        <tr><td><a href="/like/{{ i.id }}"><button>Like</button></a></td></tr>
+        <tr><td><b>{{ i.likes.count }} Likes</b></td></tr>
+        <tr><td><a href="/coment/{{i.id}}">COMENT</a></td></tr>
+        <tr><td>{{i.date}}</td></tr>
+        {% endfor %}
+    </table>
+    </center>   
+
+            
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Home</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fafafa;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        /* --- TOP NAVBAR WITH INSTAGRAM GRADIENT --- */
+        .navbar {
+            width: 100%;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(45deg, #f58529, #feda77, #dd2a7b, #8134af, #515bd4);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- FEED AREA --- */
+        .feed-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .feed {
+            width: 500px;
+        }
+
+        /* --- POST CARD --- */
+        .post {
+            background: white;
+            border: 1px solid #dbdbdb;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .post img {
+            width: 100%;
+            height: auto;
+        }
+
+        .post-content {
+            padding: 15px;
+        }
+
+        .post-description {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .like-button button {
+            background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .like-button button:hover {
+            opacity: 0.9;
+        }
+
+        .likes-count {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        .comment-link {
+            margin-top: 8px;
+            display: inline-block;
+            color: #0095f6;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .comment-link:hover {
+            text-decoration: underline;
+        }
+
+        .post-date {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION BAR -->
+    <div class="navbar">
+        <div class="logo">Instagram</div>
+        <div class="nav-links">
+            <a href="/addpost">Add Post</a>
+            <a href="/mypost">My Post</a>
+            <a href="/otherusers">Add Friend</a>
+            <a href="/frndreq">Follow Request</a>
+            <a href="/myfriends">My Friends</a>
+        </div>
+    </div>
+
+    <!-- MAIN FEED -->
+    <div class="feed-container">
+        <div class="feed">
+            {% for i in data %}
+            <div class="post">
+                <img src="{{ i.image.url }}" alt="Post Image">
+
+                <div class="post-content">
+                    <div class="post-description">{{ i.description }}</div>
+
+                    <a href="/like/{{ i.id }}" class="like-button">
+                        <button>Like</button>
+                    </a>
+
+                    <div class="likes-count">{{ i.likes.count }} Likes</div>
+
+                    <a href="/coment/{{ i.id }}" class="comment-link">View Comments</a>
+
+                    <div class="post-date">{{ i.date }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

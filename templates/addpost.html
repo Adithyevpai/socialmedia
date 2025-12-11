@@ -1,0 +1,142 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  
+<div class="form-container">
+    <h2>Add New Post</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table>
+        <tr><td><input type="file" placeholder="image" name="image"></td></tr>
+        <tr><td><input type="text" placeholder="description" name="description"></td></tr>
+        <tr id="btn"><td><input type="submit" name="submit"></td></tr>  
+        </table>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Post</title>
+
+    <style>
+
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding-top: 60px;
+        }
+
+        /* CARD STYLE */
+        .form-container {
+            width: 380px;
+            background: #fff;
+            padding: 30px;
+            border: 1px solid #dbdbdb;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .form-container h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #262626;
+        }
+
+        /* FILE INPUT */
+        .file-input {
+            width: 100%;
+            padding: 15px;
+            background-color: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        /* TEXT INPUT */
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            background-color: #fafafa;
+        }
+
+        /* SUBMIT BUTTON */
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0077cc;
+        }
+
+        table {
+            width: 100%;
+        }
+    </style>
+
+</head>
+
+<body>
+  
+<div class="form-container">
+    <h2>Add New Post</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table>
+            <tr>
+                <td>
+                    <input class="file-input" type="file" name="image" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <input type="text" name="description" placeholder="Write a caption..." required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <input type="submit" value="POST">
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+</body>
+</html>

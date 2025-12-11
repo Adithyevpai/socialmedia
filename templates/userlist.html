@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User List</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fafafa;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        .back-btn a {
+            padding: 8px 15px;
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 26px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .user-list {
+            width: 450px;
+        }
+
+        .user-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #dbdbdb;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ccc;
+            margin-right: 15px;
+        }
+
+        .user-details span {
+            font-size: 16px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .user-details small {
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* FOLLOW button */
+        .follow-btn a {
+            padding: 7px 18px;
+            background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+            color: white;
+            font-size: 13px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        /* REQUESTED button */
+        .requested-btn {
+            padding: 7px 18px;
+            background: #e0e0e0;
+            color: #555;
+            font-size: 13px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid #ccc;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-btn">
+        <a href="/home">← Back</a>
+    </div>
+
+    <h1>Suggested Users</h1>
+
+    <div class="container">
+        <div class="user-list">
+
+            {% for i in data %}
+            <div class="user-card">
+
+                <div class="user-info">
+                    {% if i.image %}
+                    <img src="{{ i.image.url }}" alt="Profile">
+                    {% else %}
+                    <img src="" alt="no image">
+                    {% endif %}
+                    
+                    <div class="user-details">
+                        <span>{{ i.name }}</span>
+                        <small>Joined: {{ i.date }}</small>
+                    </div>
+                </div>
+
+                <!-- FOLLOW / REQUESTED LOGIC -->
+                {% if i.status == 'pending' %}
+
+    <div class="requested-btn">
+        <span>REQUESTED</span>
+    </div>
+
+    <!-- UNDO REQUEST BUTTON -->
+    <div class="follow-btn" style="margin-top: 5px;">
+        <a href="/undo/{{ i.id }}/" style="background:#efefef;color:#333;">
+            CANCEL REQUEST
+        </a>
+    </div>
+
+   {% elif i.status == 'friends' %}
+
+    <div class="requested-btn" style="background:#d1ffd1;color:#2b8a2b;border:1px solid #2b8a2b;">
+        FRIENDS
+    </div>
+
+   {% elif i.status == 'declined' %}
+
+    <div class="follow-btn">
+        <a href="/follow/{{ i.id }}/">FOLLOW AGAIN</a>
+    </div>
+
+    {% else %}
+
+    <div class="follow-btn">
+        <a href="/follow/{{ i.id }}/">FOLLOW</a>
+    </div>
+
+    {% endif %}
+
+
+
+    </div>
+    {% endfor %}
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+
+        .header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #262626;
+        }
+
+        /* Chat container */
+        .chat-container {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Chat message bubbles */
+        .msg {
+            max-width: 70%;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 20px;
+            word-wrap: break-word;
+            font-size: 15px;
+            line-height: 1.3;
+        }
+
+        .me {
+            align-self: flex-end;
+            background: #0095f6;
+            color: white;
+            border-bottom-right-radius: 0;
+        }
+
+        .other {
+            align-self: flex-start;
+            background: #e4e6eb;
+            color: #111;
+            border-bottom-left-radius: 0;
+        }
+
+        /* Chat input form */
+        .chat-form {
+            display: flex;
+            padding: 10px 15px;
+            background: #fff;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        .chat-form button {
+            margin-left: 10px;
+            padding: 12px 20px;
+            background: #0095f6;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chat-form button:hover {
+            background: #0077cc;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <img src="{{ receiver.image.url }}" alt="">
+    <h3>{{ receiver.name }}</h3>
+</div>
+
+<!-- Chat Messages -->
+<div class="chat-container" id="chatBox">
+    {% for msg in messages %}
+        {% if msg.SENDER.id == sender.id %}
+            <div class="msg me">{{ msg.message }}</div>
+        {% else %}
+            <div class="msg other">{{ msg.message }}</div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+<!-- Chat Input -->
+<form method="POST" class="chat-form">
+    {% csrf_token %}
+    <input type="text" name="message" placeholder="Message..." autocomplete="off" autofocus>
+    <button type="submit">Send</button>
+</form>
+
+<!-- Auto-scroll script -->
+<script>
+    const chatBox = document.getElementById('chatBox');
+    chatBox.scrollTop = chatBox.scrollHeight;
+</script>
+
+</body>
+</html>

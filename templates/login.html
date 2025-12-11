@@ -1,0 +1,154 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h2>LOGIN</h2>
+
+    <form action="" method="POST">
+      {% csrf_token %}
+      <table>
+        <tr>
+          <td><input type="text" placeholder="Username" name="username" /></td>
+        </tr>
+        <tr>
+          <td>
+            <input type="password" placeholder="Password" name="password"  />
+          </td>
+        </tr>
+        <tr id="btn">
+          <td><input type="submit" value="LOGIN" name="LOGIN"/></td>
+        </tr>
+      </table>
+    </form>
+    <a href="/signup">sign up</a>
+    
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Style Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Optional background highlight */
+        .bg-gradient {
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(253,29,29,0.2), rgba(131,58,180,0.15));
+            filter: blur(60px);
+            z-index: -1;
+        }
+
+        .login-container {
+            background: #fff;
+            width: 350px;
+            border: 1px solid #dbdbdb;
+            padding: 40px 40px 30px;
+            text-align: center;
+        }
+
+        /* Instagram gradient logo text */
+        h2 {
+            font-family: 'Billabong', cursive;
+            font-size: 55px;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #f58529, #feda77, #dd2a7b, #8134af, #515bd4);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        #btn input[type="submit"] {
+            width: 100%;
+            margin-top: 15px;
+
+            /* Instagram gradient button */
+            background: linear-gradient(45deg, #f58529, #feda77, #dd2a7b, #8134af, #515bd4);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #btn input[type="submit"]:hover {
+            opacity: 0.92;
+        }
+
+        .signup-box {
+            margin-top: 10px;
+            background: #fff;
+            width: 350px;
+            border: 1px solid #dbdbdb;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        a {
+            color: #0095f6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <div class="login-container">
+        <h2>Instagram</h2>
+
+        <form action="" method="POST">
+            {% csrf_token %}
+            <input type="text" placeholder="Username" name="username" />
+            <input type="password" placeholder="Password" name="password" />
+
+            <div id="btn">
+                <input type="submit" value="Log In" name="LOGIN" />
+            </div>
+        </form>
+    </div>
+
+    <div class="signup-box">
+        Don't have an account? <a href="/signup">Sign up</a>
+    </div>
+
+</body>
+</html>
